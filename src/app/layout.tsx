@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Navbar from "./components/NavBar";
+import Footer from "./components/Footer";
 import "./globals.css";
-
+import { ToastContainer } from "react-toastify";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -27,7 +29,13 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        
+        <div className="mx-auto p-4 sm:max-w-xl md:max-2xl lg:max-w-3xl">
+          <Navbar/>
+          {children}
+          <Footer/>
+          </div>
+        <ToastContainer position="bottom-right"/>
       </body>
     </html>
   );
